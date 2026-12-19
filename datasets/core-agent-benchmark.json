@@ -1,0 +1,66 @@
+[
+  {
+    "id": "calc-sla-budget",
+    "category": "arithmetic",
+    "prompt": "Compute monthly error budget minutes for 99.95% SLA over 43200 minutes: [expr: 43200 * (1 - 0.9995)]",
+    "expected": "21.6",
+    "matchMode": "numeric",
+    "requiresTools": true
+  },
+  {
+    "id": "calc-token-cost",
+    "category": "arithmetic",
+    "prompt": "Compute cost in USD for 250000 input tokens at $0.15 per 1M: [expr: (250000 / 1000000) * 0.15]",
+    "expected": "0.0375",
+    "matchMode": "numeric",
+    "requiresTools": true
+  },
+  {
+    "id": "schema-documents-index",
+    "category": "schema_lookup",
+    "prompt": "Look up the vector index configured on [table: documents]",
+    "expected": "documents_embedding_hnsw_idx",
+    "matchMode": "contains",
+    "requiresTools": true
+  },
+  {
+    "id": "schema-eval-runs-cols",
+    "category": "schema_lookup",
+    "prompt": "List columns for [table: eval_runs]",
+    "expected": "p95_latency_ms",
+    "matchMode": "contains",
+    "requiresTools": true
+  },
+  {
+    "id": "json-valid-payload",
+    "category": "json_validation",
+    "prompt": "Validate webhook payload [json: {\"event\":\"eval.completed\",\"passed\":true}]",
+    "expected": "VALID_JSON",
+    "matchMode": "exact",
+    "requiresTools": true
+  },
+  {
+    "id": "json-invalid-payload",
+    "category": "json_validation",
+    "prompt": "Validate malformed webhook payload [json: {\"event\":\"eval.completed\",}]",
+    "expected": "INVALID_JSON",
+    "matchMode": "contains",
+    "requiresTools": true
+  },
+  {
+    "id": "runbook-rate-limit",
+    "category": "runbook",
+    "prompt": "Find remediation steps for HTTP [keyword: 429] rate limit spikes",
+    "expected": "exponential backoff with jitter",
+    "matchMode": "contains",
+    "requiresTools": true
+  },
+  {
+    "id": "multi-step-index-and-budget",
+    "category": "multi_step",
+    "prompt": "Verify index for [table: documents] and compute 3x trial count for 8 cases [expr: 8 * 3]",
+    "expected": "result=24",
+    "matchMode": "contains",
+    "requiresTools": true
+  }
+]

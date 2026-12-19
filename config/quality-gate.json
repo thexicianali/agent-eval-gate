@@ -1,0 +1,7 @@
+{
+  "minPassRate": 0.95,
+  "maxScoreStdDev": 0.1,
+  "maxP95LatencyMs": 250,
+  "maxMeanCostUsd": 0.001,
+  "minPassRateLiftOverBaseline": 0.5
+}

@@ -1,0 +1,58 @@
+{
+  "name": "agent-eval-gate",
+  "version": "0.1.0",
+  "description": "Eval-first AI agent benchmarking harness and CI quality gate tracking task success, variance, latency, and cost against a no-tool baseline.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "agent-eval-gate": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "datasets",
+    "config",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "tsx src/cli.ts run --dataset datasets/core-agent-benchmark.json --trials 3 --out reports/latest.json --markdown reports/summary.md",
+    "eval:gate": "tsx src/cli.ts run --dataset datasets/core-agent-benchmark.json --trials 3 --gate config/quality-gate.json --out reports/latest.json --markdown reports/summary.md",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "keywords": [
+    "ai-evals",
+    "agent-benchmarking",
+    "ci-quality-gate",
+    "llm-evals",
+    "braintrust",
+    "typescript",
+    "automated-qa",
+    "github-actions"
+  ],
+  "author": "Zeeshan Ali",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.10.2",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4"
+  }
+}
